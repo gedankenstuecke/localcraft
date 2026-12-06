@@ -1,5 +1,5 @@
 {{ define "head" }}
-{{- $pricing := index site.Data .Language.Lang "pricing" -}}
+{{- $pricing := index hugo.Data: .Language.Lang "pricing" -}}
 {{- if $pricing -}}
 {{- $services := slice -}}
 {{- range $pricing.categories -}}
@@ -54,7 +54,7 @@
       {{ end }}
     </header>
 
-    {{- $pricing := index site.Data .Language.Lang "pricing" -}}
+    {{- $pricing := index hugo.Data: .Language.Lang "pricing" -}}
     {{- if $pricing -}}
 
     <div class="pricing__controls animate-fade-up delay-1">

@@ -1,6 +1,6 @@
 {{ define "head" }}
 {{- $lang := .Language.Lang -}}
-{{- $team := index site.Data $lang "team" -}}
+{{- $team := index hugo.Data: $lang "team" -}}
 {{- range $team }}
   {{- partial "person-schema.html" (merge . (dict "url" $.Permalink)) -}}
 {{- end }}
@@ -29,7 +29,7 @@
   {{- $lang := .Language.Lang -}}
 
   {{/* Values Section */}}
-  {{ with index site.Data $lang "values" }}
+  {{ with index hugo.Data: $lang "values" }}
   <section class="about-values section">
     <div class="container">
       <div class="section-header">
@@ -56,7 +56,7 @@
   {{ partial "key-facts.html" . }}
 
   {{/* Team Section */}}
-  {{ with index site.Data $lang "team" }}
+  {{ with index hugo.Data: $lang "team" }}
   <section class="about-team section">
     <div class="container">
       <div class="section-header">

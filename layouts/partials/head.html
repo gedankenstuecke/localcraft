@@ -183,7 +183,7 @@
 {{- if .IsHome }}
 {{- $biz := site.Params.business }}
 {{- $lang := .Language.Lang }}
-{{- $hours := index site.Data $lang "opening_hours" }}
+{{- $hours := index hugo.Data: $lang "opening_hours" }}
 {{- if $biz }}
 {{- $address := dict "@type" "PostalAddress" "streetAddress" ($biz.street | default "") "addressLocality" ($biz.city | default "") "addressCountry" ($biz.country | default "PL") }}
 {{- if $biz.postalCode }}{{ $address = merge $address (dict "postalCode" $biz.postalCode) }}{{ end }}
@@ -232,7 +232,7 @@
   {{- $ld = merge $ld (dict "aggregateRating" $rating) }}
 {{- end }}
 {{/* Review items from testimonials data */}}
-{{- $testimonials := index site.Data $lang "testimonials" }}
+{{- $testimonials := index hugo.Data: $lang "testimonials" }}
 {{- if $testimonials }}
   {{- $reviews := slice }}
   {{- range $testimonials }}

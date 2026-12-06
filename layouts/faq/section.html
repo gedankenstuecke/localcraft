@@ -1,6 +1,6 @@
 {{ define "head" }}
 {{- /* JSON-LD FAQPage Schema */ -}}
-{{- $faq := index site.Data .Language.Lang "faq" -}}
+{{- $faq := index hugo.Data: .Language.Lang "faq" -}}
 {{- if $faq -}}
 {{- $schema := dict "@context" "https://schema.org" "@type" "FAQPage" -}}
 {{- $entities := slice -}}
@@ -16,7 +16,7 @@
 {{ end }}
 
 {{ define "main" }}
-{{- $faq := index site.Data .Language.Lang "faq" -}}
+{{- $faq := index hugo.Data: .Language.Lang "faq" -}}
 
 <section class="faq-page section">
   <div class="container">

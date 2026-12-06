@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- $lang := .Language.Lang -}}
 {{- $business := site.Params.business -}}
-{{- $hours := index site.Data $lang "opening_hours" -}}
+{{- $hours := index hugo.Data: $lang "opening_hours" -}}
 
 <section class="location-hero section">
   <div class="container">
