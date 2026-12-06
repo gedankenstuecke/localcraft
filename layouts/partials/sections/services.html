@@ -1,8 +1,8 @@
 {{- $s := .section -}}
 {{- $lang := .page.Language.Lang -}}
-{{- $services := index site.Data $lang "services" -}}
+{{- $services := index hugo.Data: $lang "services" -}}
 {{- with $s.data_source }}
-  {{- $services = index site.Data $lang . -}}
+  {{- $services = index hugo.Data: $lang . -}}
 {{- end -}}
 
 {{- with $services }}

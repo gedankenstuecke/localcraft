@@ -1,8 +1,8 @@
 {{- $s := .section -}}
 {{- $lang := .page.Language.Lang -}}
-{{- $testimonials := index site.Data $lang "testimonials" -}}
+{{- $testimonials := index hugo.Data: $lang "testimonials" -}}
 {{- with $s.data_source }}
-  {{- $testimonials = index site.Data $lang . -}}
+  {{- $testimonials = index hugo.Data: $lang . -}}
 {{- end -}}
 
 {{- with $testimonials }}

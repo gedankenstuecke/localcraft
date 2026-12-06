@@ -7,11 +7,11 @@
     - heading (string, optional): Section heading
     - description (string, optional): Section description
 
-  Data source: site.Data.[lang].values
+  Data source: hugo.Data:.[lang].values
 */ -}}
 
 {{- $lang := .page.Language.Lang -}}
-{{- with index site.Data $lang "values" }}
+{{- with index hugo.Data: $lang "values" }}
 <section class="about-values section">
   <div class="container">
     <div class="section-header">

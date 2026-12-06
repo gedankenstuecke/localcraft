@@ -1,8 +1,8 @@
 {{- $s := .section -}}
 {{- $lang := .page.Language.Lang -}}
-{{- $faq := index site.Data $lang "faq" -}}
+{{- $faq := index hugo.Data: $lang "faq" -}}
 {{- with $s.data_source }}
-  {{- $faq = index site.Data $lang . -}}
+  {{- $faq = index hugo.Data: $lang . -}}
 {{- end -}}
 
 {{- /* Limit items for homepage section */ -}}

@@ -17,7 +17,7 @@
 {{- $page := .page -}}
 {{- $lang := $page.Language.Lang -}}
 {{- $dataSource := $s.data_source | default "certificates" -}}
-{{- $certificates := index site.Data $lang $dataSource -}}
+{{- $certificates := index hugo.Data: $lang $dataSource -}}
 {{- $limit := $s.limit | default 6 -}}
 
 {{- with $certificates }}
